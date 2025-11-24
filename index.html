@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart Abandonment Dashboard — Create With Timi</title>
+    <meta
+      name="description"
+      content="Track and recover abandoned shopping carts with timely email reminders and customer insights."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Theme Toggle Checkbox (hidden, controlled by labels) -->
+    <input
+      type="checkbox"
+      id="theme-toggle"
+      class="theme-toggle-checkbox"
+      aria-label="Toggle dark mode"
+    />
+
+    <div class="theme-root">
+      <header class="topbar" data-testid="header-topbar">
+        <div class="topbar__brand" data-testid="brand-logo">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="8" fill="var(--brand)" />
+            <path d="M16 8L22 14L16 20L10 14L16 8Z" fill="white" />
+          </svg>
+          <span>Create With Timi</span>
+        </div>
+
+        <div class="topbar__search" data-testid="input-search">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="7"
+              cy="7"
+              r="5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              fill="none"
+            />
+            <path
+              d="M11 11L14 14"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            type="text"
+            placeholder="Search customers, carts..."
+            aria-label="Search"
+          />
+        </div>
+
+        <div class="topbar-left-container">
+          <button class="btn btn--primary" data-testid="button-send-recovery">
+            Send Recovery
+          </button>
+
+          <label
+            for="theme-toggle"
+            class="theme-toggle"
+            data-testid="button-theme-toggle"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="theme-toggle__icon theme-toggle__icon--sun"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="4" fill="currentColor" />
+              <path
+                d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="theme-toggle__icon theme-toggle__icon--moon"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M17 10.5C16 14.5 12.5 17 8.5 17C5 17 2 14.5 1 11C1 11 2 12 4.5 12C8.5 12 12 8.5 12 4.5C12 2 11 1 11 1C14.5 2 17 6.5 17 10.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </label>
+
+          <div class="topbar__user" data-testid="user-profile">
+            <div class="avatar avatar--sm">TM</div>
+            <span>Timi</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="kpis" data-testid="section-kpis">
+        <div class="kpi-card" data-testid="kpi-abandonment-rate">
+          <div class="kpi-card__label">Abandonment Rate</div>
+          <div class="kpi-card__value">68.4%</div>
+          <div class="kpi-card__change kpi-card__change--down">
+            -2.3% vs yesterday
+          </div>
+        </div>
+
+        <div class="kpi-card" data-testid="kpi-carts-today">
+          <div class="kpi-card__label">Carts Today</div>
+          <div class="kpi-card__value">247</div>
+          <div class="kpi-card__change kpi-card__change--up">
+            +12 in last hour
+          </div>
+        </div>
+
+        <div class="kpi-card" data-testid="kpi-at-risk-revenue">
+          <div class="kpi-card__label">At-Risk Revenue</div>
+          <div class="kpi-card__value">$18,429</div>
+          <div class="kpi-card__change kpi-card__change--neutral">
+            across 247 carts
+          </div>
+        </div>
+
+        <div class="kpi-card" data-testid="kpi-email-performance">
+          <div class="kpi-card__label">Email Performance</div>
+          <div class="kpi-card__value">156 / 98 / 42</div>
+          <div class="kpi-card__sublabel">Sent / Opened / Clicked</div>
+        </div>
+
+        <div class="kpi-card" data-testid="kpi-revenue-recovered">
+          <div class="kpi-card__label">Revenue Recovered</div>
+          <div class="kpi-card__value">$4,287</div>
+          <div class="kpi-card__change kpi-card__change--up">
+            23% recovery rate
+          </div>
+        </div>
+      </section>
+
+      <main class="dashboard" data-testid="main-dashboard">
+        <section
+          class="panel panel--left carts"
+          aria-labelledby="carts-title"
+          data-testid="panel-carts"
+        >
+          <h2 class="panel__title" id="carts-title">Abandoned Carts</h2>
+
+          <p class="insight">
+            7 in 10 carts are abandoned; timely reminders can recover a
+            meaningful slice.
+          </p>
+
+          <div
+            class="chips chips--status"
+            role="group"
+            aria-label="Filter by status"
+            data-testid="chips-status"
+          >
+            <button class="chip chip--active" data-testid="chip-all">
+              All
+            </button>
+            <button class="chip" data-testid="chip-not-sent">Not Sent</button>
+            <button class="chip" data-testid="chip-sent">Sent</button>
+            <button class="chip" data-testid="chip-opened">Opened</button>
+            <button class="chip" data-testid="chip-clicked">Clicked</button>
+            <button class="chip" data-testid="chip-recovered">Recovered</button>
+          </div>
+
+          <div
+            class="chips chips--time"
+            role="group"
+            aria-label="Filter by time"
+            data-testid="chips-time"
+          >
+            <button class="chip" data-testid="chip-0-4h">0-4h</button>
+            <button class="chip chip--active" data-testid="chip-today">
+              Today
+            </button>
+            <button class="chip" data-testid="chip-7d">7d</button>
+          </div>
+
+          <div class="list" data-testid="list-carts">
+            <button class="list-row is-active" data-testid="row-cart-1">
+              <div class="list-row__avatar">SJ</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">Sarah Johnson</div>
+                <span class="tag tag--segment tag--segment-new">New</span>
+                <div class="list-row__meta">
+                  <span class="list-row__value">$287.50</span>
+                  <span class="list-row__items">3 items</span>
+                  <span class="list-row__age">2h ago</span>
+                  <span class="pill pill--device pill--device-mobile"
+                    >Mobile</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-extra-costs"
+                    >Extra costs</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--sent">Sent</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-label">2/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-2">
+              <div class="list-row__avatar">MR</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">Marcus Rodriguez</div>
+                <span class="tag tag--segment tag--segment-vip">VIP</span>
+                <div class="list-row__meta">
+                  <span class="list-row__value">$1,249.00</span>
+                  <span class="list-row__items">5 items</span>
+                  <span class="list-row__age">45min ago</span>
+                  <span class="pill pill--device pill--device-desktop"
+                    >Desktop</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-browsing"
+                    >Browsing</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--not-sent">Not sent</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-label">0/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-3">
+              <div class="list-row__avatar">EK</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">Emma Kim</div>
+                <span class="tag tag--segment tag--segment-returning"
+                  >Returning</span
+                >
+                <div class="list-row__meta">
+                  <span class="list-row__value">$156.99</span>
+                  <span class="list-row__items">2 items</span>
+                  <span class="list-row__age">5h ago</span>
+                  <span class="pill pill--device pill--device-mobile"
+                    >Mobile</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-account"
+                    >Account</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--opened">Opened</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-label">2/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-4">
+              <div class="list-row__avatar">DW</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">David Wilson</div>
+                <span class="tag tag--segment tag--segment-returning"
+                  >Returning</span
+                >
+                <div class="list-row__meta">
+                  <span class="list-row__value">$89.50</span>
+                  <span class="list-row__items">1 item</span>
+                  <span class="list-row__age">8h ago</span>
+                  <span class="pill pill--device pill--device-desktop"
+                    >Desktop</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-trust">Trust</span>
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--clicked">Clicked</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-label">3/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-5">
+              <div class="list-row__avatar">LM</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">Lisa Martinez</div>
+                <span class="tag tag--segment tag--segment-new">New</span>
+                <div class="list-row__meta">
+                  <span class="list-row__value">$423.75</span>
+                  <span class="list-row__items">4 items</span>
+                  <span class="list-row__age">3h ago</span>
+                  <span class="pill pill--device pill--device-mobile"
+                    >Mobile</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-ux-friction"
+                    >UX friction</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--sent">Sent</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-label">1/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-6">
+              <div class="list-row__avatar">JC</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">James Chen</div>
+                <span class="tag tag--segment tag--segment-vip">VIP</span>
+                <div class="list-row__meta">
+                  <span class="list-row__value">$892.00</span>
+                  <span class="list-row__items">3 items</span>
+                  <span class="list-row__age">1h ago</span>
+                  <span class="pill pill--device pill--device-desktop"
+                    >Desktop</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-extra-costs"
+                    >Extra costs</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--recovered">Recovered</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-label">3/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-7">
+              <div class="list-row__avatar">AW</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">Anna Williams</div>
+                <span class="tag tag--segment tag--segment-new">New</span>
+                <div class="list-row__meta">
+                  <span class="list-row__value">$198.25</span>
+                  <span class="list-row__items">2 items</span>
+                  <span class="list-row__age">4h ago</span>
+                  <span class="pill pill--device pill--device-mobile"
+                    >Mobile</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--not-sent">Not sent</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-label">0/3</span>
+                </div>
+              </div>
+            </button>
+
+            <button class="list-row" data-testid="row-cart-8">
+              <div class="list-row__avatar">RL</div>
+              <div class="list-row__info">
+                <div class="list-row__customer">Robert Lee</div>
+                <span class="tag tag--segment tag--segment-returning"
+                  >Returning</span
+                >
+                <div class="list-row__meta">
+                  <span class="list-row__value">$567.80</span>
+                  <span class="list-row__items">4 items</span>
+                  <span class="list-row__age">6h ago</span>
+                  <span class="pill pill--device pill--device-desktop"
+                    >Desktop</span
+                  >
+                </div>
+                <div class="list-row__tags">
+                  <span class="tag tag--reason tag--reason-browsing"
+                    >Browsing</span
+                  >
+                </div>
+              </div>
+              <div class="list-row__status">
+                <span class="badge badge--opened">Opened</span>
+                <div class="progress-dotset">
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot progress-dot--active"></span>
+                  <span class="progress-dot"></span>
+                  <span class="progress-label">2/3</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <aside
+          class="panel panel--right preview"
+          aria-labelledby="preview-title"
+          data-testid="panel-preview"
+        >
+          <h2 class="panel__title" id="preview-title">Sarah Johnson</h2>
+          <div class="preview__email">sara***@email.com</div>
+
+          <div class="cart-summary" data-testid="cart-summary">
+            <div class="cart-summary__value">$287.50</div>
+            <div class="cart-summary__items">
+              <div class="cart-item">Wireless Headphones <span>× 1</span></div>
+              <div class="cart-item">Phone Case (Blue) <span>× 2</span></div>
+              <div class="cart-item">Screen Protector <span>× 1</span></div>
+            </div>
+            <div class="thumbs" data-testid="product-thumbs">
+              <div class="thumb">
+                <svg viewBox="0 0 60 60" fill="none">
+                  <rect width="60" height="60" rx="8" fill="var(--panel-2)" />
+                  <circle cx="30" cy="30" r="12" fill="var(--muted)" />
+                </svg>
+              </div>
+              <div class="thumb">
+                <svg viewBox="0 0 60 60" fill="none">
+                  <rect width="60" height="60" rx="8" fill="var(--panel-2)" />
+                  <rect
+                    x="20"
+                    y="20"
+                    width="20"
+                    height="20"
+                    rx="4"
+                    fill="var(--accent)"
+                  />
+                </svg>
+              </div>
+              <div class="thumb">
+                <svg viewBox="0 0 60 60" fill="none">
+                  <rect width="60" height="60" rx="8" fill="var(--panel-2)" />
+                  <rect
+                    x="15"
+                    y="15"
+                    width="30"
+                    height="30"
+                    rx="2"
+                    fill="var(--muted)"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline" data-testid="timeline">
+            <h3 class="timeline__title">Recovery Timeline</h3>
+            <div class="timeline__step">
+              <div
+                class="timeline__indicator timeline__indicator--complete"
+              ></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <span class="timeline__label">1st Reminder</span>
+                  <span class="badge badge--sent">Sent</span>
+                </div>
+                <div class="timeline__time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="timeline__step">
+              <div
+                class="timeline__indicator timeline__indicator--pending"
+              ></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <span class="timeline__label">2nd Reminder</span>
+                  <span class="badge badge--not-sent">Not sent</span>
+                </div>
+                <div class="timeline__time">Scheduled in 22 hours</div>
+              </div>
+            </div>
+            <div class="timeline__step">
+              <div
+                class="timeline__indicator timeline__indicator--pending"
+              ></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <span class="timeline__label">Final Reminder</span>
+                  <span class="badge badge--not-sent">Not sent</span>
+                </div>
+                <div class="timeline__time">Scheduled in 5 days</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recommend" data-testid="recommendations">
+            <h3 class="recommend__title">Recommended Actions</h3>
+            <div class="chips chips--suggestions">
+              <button
+                class="chip chip--suggestion"
+                data-testid="chip-social-proof"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 1L8.5 5.5L13 5.5L9.5 8.5L11 13L7 10L3 13L4.5 8.5L1 5.5L5.5 5.5L7 1Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                Social proof
+              </button>
+              <button
+                class="chip chip--suggestion"
+                data-testid="chip-free-shipping"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="1"
+                    y="5"
+                    width="8"
+                    height="6"
+                    rx="1"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                  <path
+                    d="M9 7H11L13 9V11H11"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                  <circle
+                    cx="4"
+                    cy="11"
+                    r="1.5"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="1.5"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                </svg>
+                Free shipping
+              </button>
+              <button
+                class="chip chip--suggestion"
+                data-testid="chip-low-stock"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 3V7M7 9.5V10"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="7"
+                    cy="7"
+                    r="6"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                </svg>
+                Low stock nudge
+              </button>
+              <button
+                class="chip chip--suggestion"
+                data-testid="chip-incentive"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="2"
+                    y="4"
+                    width="10"
+                    height="7"
+                    rx="1"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                  <path
+                    d="M4 4V3C4 2.5 4.5 2 5 2H9C9.5 2 10 2.5 10 3V4"
+                    stroke="currentColor"
+                  />
+                </svg>
+                10% incentive
+              </button>
+            </div>
+          </div>
+
+          <div class="customer-context" data-testid="customer-context">
+            <h3 class="customer-context__title">Customer Context</h3>
+            <div class="context-item">
+              <span class="context-item__label">Last order:</span>
+              <span class="context-item__value">Never (New customer)</span>
+            </div>
+            <div class="context-item">
+              <span class="context-item__label">LTV band:</span>
+              <span class="context-item__value">$0 - $100</span>
+            </div>
+            <div class="context-item">
+              <span class="context-item__label">Typical device:</span>
+              <span class="context-item__value">Mobile (iOS)</span>
+            </div>
+            <div class="context-item">
+              <span class="context-item__label">Location:</span>
+              <span class="context-item__value">San Francisco, CA</span>
+            </div>
+          </div>
+
+          <div class="actions" data-testid="actions">
+            <button
+              class="btn btn--ghost"
+              disabled
+              data-testid="button-send-reminder"
+            >
+              Send 2nd reminder
+            </button>
+            <button class="btn btn--ghost" data-testid="button-resend">
+              Resend 1st
+            </button>
+            <button class="btn btn--ghost" data-testid="button-download">
+              Download data
+            </button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="site-footer" data-testid="footer">
+        <p>Create With Timi — Cart Recovery Dashboard</p>
+      </footer>
+    </div>
+    <!-- /.theme-root -->
+  </body>
+</html>
